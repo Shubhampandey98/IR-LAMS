@@ -1,0 +1,93 @@
+<div class="profile-dialog">
+ 
+  <!-- Header -->
+  <div class="profile-dialog__header">
+    <div class="profile-dialog__heading">
+      <span class="profile-dialog__icon">
+        <mat-icon>person</mat-icon>
+      </span>
+      <div>
+        <h2>Update profile</h2>
+        <p>Keep your details accurate and up to date</p>
+      </div>
+    </div>
+    <button mat-icon-button class="profile-dialog__close" (click)="close()" aria-label="Close dialog">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+ 
+  <div class="profile-dialog__body">
+    <form [formGroup]="profileForm" (ngSubmit)="onSave()" class="panel">
+ 
+      <div class="panel__notice">
+        <mat-icon>info</mat-icon>
+        <span>Keep your email and mobile number current so you don't miss important notifications.</span>
+      </div>
+ 
+      <div class="panel__login-id">
+        <span class="panel__login-id-label">Login ID</span>
+        <span class="panel__login-id-value">{{ loginId }}</span>
+      </div>
+ 
+      <div class="form-grid">
+ 
+        <mat-form-field appearance="outline" class="form-field">
+          <mat-label>First name</mat-label>
+          <input matInput formControlName="firstName" autocomplete="given-name" />
+          <mat-error *ngIf="profileForm.get('firstName')?.hasError('required')">First name is required</mat-error>
+        </mat-form-field>
+ 
+        <mat-form-field appearance="outline" class="form-field">
+          <mat-label>Middle name</mat-label>
+          <input matInput formControlName="middleName" />
+          <mat-error *ngIf="profileForm.get('middleName')?.hasError('required')">Middle name is required</mat-error>
+        </mat-form-field>
+ 
+        <mat-form-field appearance="outline" class="form-field">
+          <mat-label>Last name</mat-label>
+          <input matInput formControlName="lastName" autocomplete="family-name" />
+          <mat-error *ngIf="profileForm.get('lastName')?.hasError('required')">Last name is required</mat-error>
+        </mat-form-field>
+ 
+        <mat-form-field appearance="outline" class="form-field">
+          <mat-label>Email ID</mat-label>
+          <input matInput type="email" formControlName="email" autocomplete="email" />
+          <mat-icon matSuffix>mail_outline</mat-icon>
+          <mat-error *ngIf="profileForm.get('email')?.hasError('email')">Enter a valid email address</mat-error>
+          <mat-error *ngIf="profileForm.get('email')?.hasError('required')">Email is required</mat-error>
+        </mat-form-field>
+ 
+        <mat-form-field appearance="outline" class="form-field">
+          <mat-label>Date of birth</mat-label>
+          <input matInput [matDatepicker]="dobPicker" formControlName="dateOfBirth" />
+          <mat-datepicker-toggle matSuffix [for]="dobPicker"></mat-datepicker-toggle>
+          <mat-datepicker #dobPicker></mat-datepicker>
+          <mat-error *ngIf="profileForm.get('dateOfBirth')?.hasError('required')">Date of birth is required</mat-error>
+        </mat-form-field>
+ 
+        <mat-form-field appearance="outline" class="form-field">
+          <mat-label>Mobile no.</mat-label>
+          <input matInput formControlName="mobileNo" maxlength="10" autocomplete="tel" />
+          <mat-icon matSuffix>call</mat-icon>
+          <mat-error *ngIf="profileForm.get('mobileNo')?.hasError('pattern')">Enter a valid 10-digit number</mat-error>
+          <mat-error *ngIf="profileForm.get('mobileNo')?.hasError('required')">Date of birth is required</mat-error>
+        </mat-form-field>
+ 
+        <mat-form-field appearance="outline" class="form-field form-field--wide">
+          <mat-label>Designation</mat-label>
+          <input matInput formControlName="designation" />
+        </mat-form-field>
+ 
+      </div>
+ 
+      <div class="panel__actions">
+        <button mat-stroked-button type="button" (click)="close()">Cancel</button>
+        <button mat-flat-button color="primary" type="submit" [disabled]="saving">
+          <mat-icon *ngIf="!saving">save</mat-icon>
+          <mat-spinner *ngIf="saving" diameter="18" class="btn-spinner"></mat-spinner>
+          {{ saving ? 'Saving…' : 'Save changes' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

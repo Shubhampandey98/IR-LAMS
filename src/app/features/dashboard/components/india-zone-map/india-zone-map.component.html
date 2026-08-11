@@ -1,0 +1,62 @@
+<section class="zone-panel">
+
+  <div class="zone-panel__header">
+    <span class="zone-panel__badge">
+      Indian Railways
+    </span>
+  </div>
+  <div class="zone-panel__map">
+    <div class="ir-logo">
+    <img src="assets/maps/IR-logo.svg" alt="IR Logo">
+  </div>
+
+    <object
+      #svgMap
+      data="assets/maps/IRmap.svg"
+      type="image/svg+xml"
+      class="railway-map">
+    </object>
+
+  </div>
+
+  <div class="selected-zone-info">
+    Selected Zone :
+    <span>{{ selectedZone || 'None' }}</span>
+  </div>
+
+  <div class="zone-panel__units">
+
+    <span class="zone-panel__units-label">
+      Production<br />
+      Units
+    </span>
+
+    <div
+      class="unit-chip"
+      *ngFor="let unit of productionUnits">
+
+      <span
+        class="unit-chip__icon"
+        [style.background]="unit.color">
+
+        <svg viewBox="0 0 16 16" fill="none">
+          <path
+            d="M3 13 13 3M13 3H6M13 3v7"
+            stroke="#fff"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round">
+          </path>
+        </svg>
+
+      </span>
+
+      <span class="unit-chip__code">
+        {{ unit.code }}
+      </span>
+
+    </div>
+
+  </div>
+
+</section>

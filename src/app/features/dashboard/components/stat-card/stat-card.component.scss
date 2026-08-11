@@ -1,0 +1,57 @@
+.stat-card {
+  position: relative;
+  flex: 1;
+  min-width: 418px;
+  height: 130px;
+  border-radius: var(--radius-md);
+  padding: 22px 24px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  overflow: hidden;
+  color: #fff;
+}
+
+.stat-card--blue {
+  background: linear-gradient(135deg, #3a9bf0, var(--color-stat-blue));
+}
+
+.stat-card--teal {
+  background: linear-gradient(135deg, #2fd1bb, var(--color-stat-teal));
+}
+
+.stat-card--pink {
+  background: linear-gradient(135deg, #f15ba8, var(--color-stat-pink));
+}
+
+.stat-card__text h3 {
+  margin: 0 0 14px;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.stat-card__text p {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.stat-card__icon {
+  position: absolute;
+  right: 14px;
+  bottom: -6px;
+  width: 84px;
+  height: 84px;
+  color: rgba(255, 255, 255, 0.32);
+}
+
+@media (max-width: 1180px) {
+  .stat-card {
+    min-width: 100%;
+  }
+}
+.cursor-pointer {
+  cursor: pointer;
+}

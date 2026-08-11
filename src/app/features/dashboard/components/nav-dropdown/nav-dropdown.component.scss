@@ -1,0 +1,109 @@
+.nav-dropdown {
+  position: relative;
+}
+
+.nav-dropdown__trigger {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 100%;
+  padding: 0 4px;
+  border: none;
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  cursor: pointer;
+}
+
+.nav-dropdown__trigger ::ng-deep svg:not(.chevron) {
+  width: 17px;
+  height: 17px;
+  color: var(--color-track-steel);
+}
+
+.nav-dropdown__trigger:hover {
+  color: var(--color-indigo-night-2);
+}
+
+.chevron {
+  width: 9px;
+  height: 9px;
+  color: #9aa2b1;
+  transition: transform 0.2s ease;
+}
+
+.nav-dropdown__trigger--open .chevron {
+  transform: rotate(180deg);
+}
+
+.nav-dropdown__panel {
+  position: absolute;
+  top: calc(100% + 14px);
+  left: 0;
+  min-width: 250px;
+  background: #ffffff;
+  border: 1px solid var(--color-mist);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  padding: 8px;
+  z-index: 100;
+}
+
+.nav-dropdown__item {
+  width: 100%;
+  border: none;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  color: var(--color-ink);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-weight: 600;
+}
+
+.nav-dropdown__item:hover {
+  background: #f1f2f6;
+}
+
+.nav-dropdown__item--active {
+  background: #eef2ff;
+  color: var(--color-indigo-night-2);
+}
+
+.nav-dropdown__arrow {
+  font-size: 12px;
+  color: #8a94a6;
+}
+
+.nav-dropdown__children {
+  margin: 4px 0 8px 12px;
+  padding-left: 10px;
+  border-left: 2px solid #e5e7eb;
+}
+
+.nav-dropdown__child {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border: none;
+  background: transparent;
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  color: #4b5563;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-weight: 600;
+}
+
+.nav-dropdown__child:hover {
+  background: #f3f4f6;
+  color: var(--color-indigo-night-2);
+}

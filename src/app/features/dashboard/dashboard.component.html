@@ -1,0 +1,61 @@
+<div class="dashboard">
+  <!-- <app-header></app-header>
+  <app-top-nav></app-top-nav> -->
+
+  <div class="ribbon">
+    <a class="ribbon__home" routerLink="/dashboard" aria-label="Dashboard home">
+      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <path d="M3.5 9 10 3.5 16.5 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M5 8v8h10V8" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+      </svg>
+    </a>
+    <span class="ribbon__title">
+      <i class="ribbon__notch ribbon__notch--left"></i>
+      DASHBOARD
+      <i class="ribbon__notch ribbon__notch--right"></i>
+    </span>
+  </div>
+
+  <main class="dashboard__body">
+    <app-india-zone-map class="dashboard__map" [productionUnits]="productionUnits"></app-india-zone-map>
+
+    <div class="dashboard__main">
+      <div class="stat-row">
+        <app-stat-card
+          label="Land Holding (Hec.)"
+          [value]="summary.landHoldingHectare"
+          theme="blue"
+          icon="diamond"
+        ></app-stat-card>
+        <app-stat-card
+          label="Vacant Plots (Hec.)"
+          [value]="summary.vacantPlotHectare"
+          theme="teal"
+          icon="shield"
+        ></app-stat-card>
+        <app-stat-card
+          label="Encroached Land (Hec.)"
+          [value]="summary.encroachedLandHectare"
+          theme="pink"
+          icon="globe"
+        ></app-stat-card>
+      </div>
+
+      <app-land-asset-chart class="dashboard__chart" [data]="zoneBreakdown"></app-land-asset-chart>
+    </div>
+  </main>
+
+  <!-- <button type="button" class="fab" aria-label="Open app launcher" (click)="openAppLauncher()">
+    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+      <circle cx="4.5" cy="4.5" r="1.6" fill="currentColor" />
+      <circle cx="10" cy="4.5" r="1.6" fill="currentColor" />
+      <circle cx="15.5" cy="4.5" r="1.6" fill="currentColor" />
+      <circle cx="4.5" cy="10" r="1.6" fill="currentColor" />
+      <circle cx="10" cy="10" r="1.6" fill="currentColor" />
+      <circle cx="15.5" cy="10" r="1.6" fill="currentColor" />
+      <circle cx="4.5" cy="15.5" r="1.6" fill="currentColor" />
+      <circle cx="10" cy="15.5" r="1.6" fill="currentColor" />
+      <circle cx="15.5" cy="15.5" r="1.6" fill="currentColor" />
+    </svg>
+  </button> -->
+</div>

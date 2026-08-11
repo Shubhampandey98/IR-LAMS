@@ -1,0 +1,102 @@
+.railway-map {
+  width: 100%;
+  height: 450px;
+  border: 0;
+}
+
+.selected-zone-info {
+  padding: 12px;
+  text-align: center;
+  font-weight: 600;
+  border-top: 1px solid #e5e7eb;
+}
+
+.selected-zone-info span {
+  color: #ff9800;
+}
+
+.zone-panel {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.zone-panel__header {
+  background: #0d6e6e;
+  padding: 14px 18px;
+}
+
+.zone-panel__badge {
+  display: inline-block;
+  background: #6aa84f;
+  color: #fff;
+  font-weight: 700;
+  padding: 5px 14px;
+  border-radius: 999px;
+}
+
+/* UPDATED */
+.zone-panel__map {
+  position: relative;
+  padding: 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-image: url('/assets/maps/indian-flag-bg.jpg');
+}
+
+/* IR LOGO */
+.ir-logo {
+  position: absolute;
+  top: -25px;
+  right: -16px;
+  z-index: 10;
+}
+
+.ir-logo img {
+  width: 170px;
+  height: auto;
+}
+
+.zone-panel__units {
+  display: flex;
+  gap: 12px;
+  padding: 16px;
+  overflow-x: auto;
+}
+
+.unit-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.unit-chip__icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.unit-chip__icon svg {
+  width: 15px;
+  height: 15px;
+}
+
+.unit-chip__code {
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .ir-logo img {
+    width: 70px;
+  }
+}

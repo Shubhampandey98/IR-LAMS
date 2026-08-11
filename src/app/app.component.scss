@@ -1,0 +1,28 @@
+:host {
+  display: block;
+  min-height: 100vh;
+}
+.dashboard {
+  min-height: 100vh;
+  background: #eef0f4;
+  padding-bottom: 40px;
+}
+/* Arrow hamesha visible */
+
+
+/* White color */
+::ng-deep .mat-sort-header-arrow,
+::ng-deep .mat-sort-header-arrow * {
+  color: #fff !important;
+  fill: #fff !important;
+}
+
+/* Active ascending */
+::ng-deep .mat-sort-header.mat-sort-header-ascending .mat-sort-header-arrow {
+  opacity: 1 !important;
+}
+
+/* Active descending */
+::ng-deep .mat-sort-header.mat-sort-header-descending .mat-sort-header-arrow {
+  opacity: 1 !important;
+}

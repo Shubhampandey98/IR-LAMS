@@ -1,0 +1,244 @@
+// ============================================================
+// List of Suggestions Dialog
+// ============================================================
+
+:host {
+  --los-border: #e3e7ee;
+  --los-text: #1f2430;
+  --los-text-muted: #6b7280;
+  --los-bg-subtle: #f6f8fb;
+  --los-radius: 8px;
+  --los-empty: #d6336c;
+  --los-chain-color: #6c8fd4;
+
+  // Header gradient: bright green → olive (matches screenshot exactly)
+  --los-grad-start: #4cdb4c;
+  --los-grad-end: #b8a800;
+
+  display: block;
+  font-family: Roboto, 'Helvetica Neue', Arial, sans-serif;
+  color: var(--los-text);
+  width: min(900px, 95vw);
+}
+
+.los-dialog {
+  display: flex;
+  flex-direction: column;
+  max-height: 90vh;
+}
+
+// ---------- Header ----------
+.los-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 22px 12px;
+  border-bottom: 1px solid var(--los-border);
+
+  &__left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+  }
+
+  &__edit-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+    color: var(--los-text-muted);
+  }
+
+  &__close {
+    color: var(--los-text-muted);
+  }
+}
+
+// ---------- Body ----------
+.los-body {
+  padding: 16px 20px 16px;
+  overflow-y: auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+// ---------- Toolbar ----------
+.los-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.los-search {
+  width: 240px;
+
+  ::ng-deep .mat-mdc-text-field-wrapper { height: 40px; }
+  ::ng-deep .mat-mdc-form-field-infix {
+    min-height: 0;
+    padding-top: 7px;
+    padding-bottom: 7px;
+  }
+
+  mat-icon[matPrefix] {
+    color: var(--los-text-muted);
+    margin-right: 6px;
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+  }
+}
+
+.los-toolbar__right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.los-show-label {
+  font-size: 13px;
+  color: var(--los-text-muted);
+}
+
+.los-show-select {
+  width: 70px;
+
+  ::ng-deep .mat-mdc-text-field-wrapper { height: 36px; }
+  ::ng-deep .mat-mdc-form-field-infix {
+    min-height: 0;
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+}
+
+.los-export-btn {
+  font-size: 12.5px;
+  font-weight: 600;
+  border-radius: 6px;
+  height: 32px;
+  padding: 0 14px;
+  color: #3f51b5;
+
+//   &--pdf   { color: #d6336c; border-color: #d6336c; }
+//   &--excel { color: #2e9e5b; border-color: #2e9e5b; }
+}
+
+// ---------- Table ----------
+.los-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--los-border);
+  border-radius: var(--los-radius);
+  position: relative;
+}
+
+.los-table {
+  width: 100%;
+
+  th.mat-mdc-header-cell {
+    background: #1f2f5c;
+    color: #fff;
+    font-size: 1.05rem;
+    padding: 11px 16px;
+    white-space: nowrap;
+    border-right: 1px solid rgba(255,255,255,0.3);
+
+    &:last-child { border-right: none; }
+
+  }
+
+  td.mat-mdc-cell {
+    font-size: 13px;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--los-border);
+    vertical-align: top;
+  }
+
+  tr.mat-mdc-row:hover { background: var(--los-bg-subtle); }
+
+  .col-center  { text-align: center; }
+  .col-srno    { width: 80px; }
+  .col-msgno   { width: 160px; white-space: nowrap; }
+  .col-sender  { width: 160px; }
+  .col-chain   { width: 130px; }
+  .col-message { line-height: 1.55; }
+}
+
+.los-chain-btn {
+  width: 36px;
+  height: 36px;
+  border: 1.5px solid var(--los-chain-color) !important;
+  border-radius: 50% !important;
+  color: var(--los-chain-color);
+
+  mat-icon {
+    font-size: 17px;
+    width: 17px;
+    height: 17px;
+    right: 3px;
+    bottom: 5px;
+  }
+
+  &:hover {
+    background: var(--los-chain-color);
+    color: #fff;
+  }
+}
+
+.los-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 48px 0;
+  color: var(--los-empty);
+  font-size: 15px;
+  font-weight: 500;
+
+  mat-icon {
+    font-size: 30px;
+    width: 30px;
+    height: 30px;
+    opacity: 0.6;
+  }
+}
+
+.los-loading {
+  display: flex;
+  justify-content: center;
+  padding: 24px 0;
+}
+
+// ---------- Paginator row ----------
+.los-paginator-row {
+  display: flex;
+  align-items: end;
+  justify-content: end;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.los-showing-label {
+  font-size: 13px;
+  color: var(--los-text-muted);
+}
+
+mat-paginator {
+  background: transparent;
+
+  ::ng-deep .mat-mdc-paginator-page-size { display: none; }
+
+  // Style the page number buttons to look like the screenshot
+  ::ng-deep .mat-mdc-icon-button {
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+  }
+
+  ::ng-deep .mat-mdc-paginator-range-label { margin: 20px 26px 0 24px; }
+}

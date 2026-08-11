@@ -1,0 +1,109 @@
+.chart-card {
+  background: #fff;
+  border: 1px solid var(--color-mist);
+  border-radius: var(--radius-lg);
+  padding: 22px 24px 18px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.chart-card__title {
+  margin: 0 0 14px;
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--color-ink);
+}
+
+.chart-card__scroller {
+  flex: 1;
+  overflow-x: auto;
+}
+
+.chart-card__scroller svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.hatch-base {
+  fill: var(--color-signal-red);
+}
+
+.axis-title {
+  font-size: 15px;
+  fill: var(--color-track-steel);
+  text-anchor: middle;
+}
+
+.gridline {
+  stroke: var(--color-mist);
+  stroke-width: 1;
+  stroke-dasharray: 2 3;
+}
+
+.baseline {
+  stroke: #c7cad3;
+  stroke-width: 1.2;
+}
+
+.tick-label {
+  font-size: 10px;
+  fill: var(--color-track-steel);
+  text-anchor: end;
+}
+
+.category-label {
+  font-size: 14px;
+  fill: var(--color-ink);
+  text-anchor: end;
+}
+
+.bar--land {
+  fill:#2f8fe0;
+}
+
+.bar--vacant {
+  fill: var(--color-stat-teal);
+}
+
+.bar--encroached {
+  fill: #e8368f;
+}
+
+.chart-card__legend {
+  display: flex;
+  justify-content: center;
+  gap: 26px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.8rem;
+  color: var(--color-track-steel);
+}
+
+.legend-swatch {
+  width: 11px;
+  height: 11px;
+  border-radius: 2px;
+  display: inline-block;
+}
+
+.legend-swatch--land {
+  background: #2f8fe0;
+}
+
+.legend-swatch--vacant {
+  background: var(--color-stat-teal);
+}
+
+.legend-swatch--encroached {
+  background:#e8368f;
+}

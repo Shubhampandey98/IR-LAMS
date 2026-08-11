@@ -1,0 +1,386 @@
+// ============================================================
+// Land Holdings Status Styles
+// ============================================================
+
+:host {
+  --lhs-primary: #2952a3;
+  --lhs-primary-dark: #1f3d7a;
+  --lhs-header-bg: #1f2f5c;
+  --lhs-header-text: #ffffff;
+  --lhs-border: #e3e7ee;
+  --lhs-text: #1f2430;
+  --lhs-text-muted: #6b7280;
+  --lhs-bg-subtle: #f6f8fb;
+  --lhs-radius: 10px;
+  --lhs-empty: #d6336c;
+  --lhs-flag: #2e9e5b;
+
+  display: block;
+  font-family: Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: var(--lhs-text);
+}
+
+/*=====================================================
+Card
+======================================================*/
+
+.lhs-card {
+  background: #fff;
+  border: 1px solid var(--lhs-border);
+  border-radius: var(--lhs-radius);
+  overflow: hidden;
+}
+
+.lhs-card__title-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--lhs-border);
+  position: relative;
+
+  mat-icon {
+    width: 20px;
+    height: 20px;
+    font-size: 20px;
+    color: var(--lhs-text-muted);
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+  }
+}
+
+.lhd-dialog__close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  color: var(--lhs-text-muted);
+  transform: scale(.85);
+}
+
+.lhs-card__panel {
+  padding: 18px 20px;
+}
+
+/*=====================================================
+Filter
+======================================================*/
+
+.filter-box {
+  border: 1px solid var(--lhs-border);
+  border-radius: var(--lhs-radius);
+  padding: 18px 20px;
+  margin-bottom: 18px;
+}
+
+.filter-box__title {
+  margin: 0 0 16px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.filter-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+@media (max-width:900px) {
+  .filter-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+}
+
+@media (max-width:560px) {
+  .filter-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.filter-field {
+  display: flex;
+  flex-direction: column;
+}
+
+.filter-field__label {
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 600;
+
+  .req {
+    color: #d6336c;
+  }
+}
+
+.chip-field,
+.select-field {
+  width: 100%;
+
+  ::ng-deep .mat-mdc-form-field-infix {
+    min-height: 0;
+  }
+}
+
+::ng-deep .mat-mdc-chip-grid mat-chip-row {
+  background: #eef1fb;
+}
+
+.filter-box__actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 10px;
+}
+
+/*=====================================================
+Toolbar
+======================================================*/
+
+.lhs-units-note {
+  margin-bottom: 14px;
+  font-size: 13px;
+  font-style: italic;
+  color: var(--lhs-text-muted);
+}
+
+.lhs-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.lhs-toolbar__left {
+  flex: 1;
+  min-width: 220px;
+}
+
+.lhs-toolbar__right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.lhs-search {
+  width: 280px;
+
+  ::ng-deep .mat-mdc-text-field-wrapper {
+    height: 42px;
+  }
+
+  ::ng-deep .mat-mdc-form-field-infix {
+    padding: 8px 0;
+    min-height: 0;
+  }
+
+  mat-icon[matPrefix] {
+    margin-right: 6px;
+    width: 18px;
+    height: 18px;
+    font-size: 18px;
+    color: var(--lhs-text-muted);
+  }
+}
+
+.lhs-show-label {
+  font-size: 13px;
+  color: var(--lhs-text-muted);
+}
+
+.lhs-show-select {
+  width: 70px;
+
+  ::ng-deep .mat-mdc-text-field-wrapper {
+    height: 38px;
+  }
+
+  ::ng-deep .mat-mdc-form-field-infix {
+    min-height: 0;
+    padding: 6px 0;
+  }
+}
+
+.export-btn {
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 30px;
+  padding: 0 12px;
+  border-radius: 16px;
+
+  &--pdf {
+    color: #2e9e5b;
+    border-color: #2e9e5b;
+  }
+
+  &--excel {
+    color: #2c7be5;
+    border-color: #2c7be5;
+  }
+
+  &--csv {
+    color: var(--lhs-text);
+    border-color: var(--lhs-border);
+  }
+
+  &--copy {
+    color: var(--lhs-primary);
+    border-color: var(--lhs-primary);
+  }
+
+  &--print {
+    color: #d6336c;
+    border-color: #d6336c;
+  }
+}
+
+/*=====================================================
+Table
+======================================================*/
+
+.lhs-table-wrap {
+  max-height: 500px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  border: 1px solid var(--lhs-border);
+  border-radius: var(--lhs-radius);
+}
+
+.lhs-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.lhs-table th.mat-mdc-header-cell {
+  background: var(--lhs-header-bg) !important;
+  color: var(--lhs-header-text);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  padding: 10px;
+  border: 1px solid rgba(255,255,255,.25);
+  white-space: normal;
+  word-break: break-word;
+}
+
+.lhs-table td.mat-mdc-cell {
+  padding: 10px;
+  font-size: 13px;
+  color: var(--lhs-text);
+  border-bottom: 1px solid var(--lhs-border);
+  background: #fff;
+  white-space: normal;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+.col-center {
+  text-align: center;
+}
+
+.col-num {
+  text-align: center;
+}
+
+.group-header {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.row-flag-icon {
+  width: 14px;
+  height: 14px;
+  margin-right: 4px;
+  font-size: 14px;
+  color: var(--lhs-flag);
+}
+
+.info-header-icon {
+  width: 14px;
+  height: 14px;
+  margin-left: 4px;
+  font-size: 14px;
+  opacity: .85;
+  cursor: help;
+}
+
+.lhs-table tr.mat-mdc-row:hover {
+  background: var(--lhs-bg-subtle);
+}
+
+/*=====================================================
+Sticky Header
+======================================================*/
+
+.lhs-table tr.mat-mdc-header-row:first-child .mat-mdc-header-cell {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--lhs-header-bg) !important;
+}
+
+.lhs-table tr.mat-mdc-header-row:nth-child(2) .mat-mdc-header-cell {
+  position: sticky;
+  top: 56px;
+  z-index: 29;
+  background: var(--lhs-header-bg) !important;
+}
+
+/*=====================================================
+Sort Arrow
+======================================================*/
+
+/*=====================================================
+Empty State
+======================================================*/
+
+.lhs-table__empty-row {
+  height: 160px;
+
+  td {
+    text-align: center;
+    border-bottom: none;
+  }
+}
+
+.lhs-table__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--lhs-empty);
+  font-size: 16px;
+  font-weight: 500;
+
+  mat-icon {
+    width: 28px;
+    height: 28px;
+    font-size: 28px;
+    opacity: .6;
+  }
+}
+
+/*=====================================================
+Loading
+======================================================*/
+
+.lhs-table__loading {
+  display: flex;
+  justify-content: center;
+  padding: 24px 0;
+}
+
+/*=====================================================
+Paginator
+======================================================*/
+
+mat-paginator {
+  margin-top: 8px;
+  background: transparent;
+}

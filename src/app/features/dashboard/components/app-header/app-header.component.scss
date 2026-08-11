@@ -1,0 +1,87 @@
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  height: 64px;
+  padding: 0 24px;
+  background: linear-gradient(120deg, var(--color-indigo-night-2), #392a66);
+}
+
+.app-header__brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.app-header__logo {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+}
+
+.app-header__titles {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.app-header__short {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.05rem;
+  color: #ffffff;
+  letter-spacing: 0.01em;
+}
+
+.app-header__divider {
+  width: 1px;
+  height: 20px;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.app-header__long {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.2rem;
+  color: #f1eefb;
+}
+
+.app-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.app-header__actions ::ng-deep .accent-orange {
+  color: #f5b942;
+}
+
+.home-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.12);
+  color: #f3f1fb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.home-btn svg {
+  width: 19px;
+  height: 19px;
+}
+
+.home-btn:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+@media (max-width: 760px) {
+  .app-header__long {
+    display: none;
+  }
+}

@@ -1,0 +1,20 @@
+<div class="icon-menu">
+  <button type="button" class="icon-menu__trigger" [class.icon-menu__trigger--open]="isOpen" (click)="toggle()"
+    [attr.aria-label]="ariaLabel" [attr.aria-expanded]="isOpen">
+    <ng-content></ng-content>
+    <span class="icon-menu__badge" *ngIf="badge !== null">{{ badge }}</span>
+  </button>
+
+  <div class="icon-menu__panel" *ngIf="isOpen" role="menu">
+    <p class="icon-menu__title">{{ ariaLabel }}</p>
+    <ng-container *ngIf="items.length; else empty">
+      <button type="button" class="icon-menu__item" role="menuitem" *ngFor="let item of items" (click)="select(item)">
+        <span>{{ item.label }}</span>
+        <span class="icon-menu__meta" *ngIf="item.meta">{{ item.meta }}</span>
+      </button>
+    </ng-container>
+    <ng-template #empty>
+      <p class="icon-menu__empty">{{ emptyMessage }}</p>
+    </ng-template>
+  </div>
+</div>

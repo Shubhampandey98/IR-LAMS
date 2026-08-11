@@ -1,0 +1,264 @@
+// ============================================================
+// Map HRMS ID Dialog — styles
+// Open with panelClass: 'mhd-dialog-panel' (see usage notes)
+// ============================================================
+
+:host {
+  --mhd-primary: #2952a3;
+  --mhd-purple: #7e57c2;
+  --mhd-purple-dark: #6a48ad;
+  --mhd-border: #e3e7ee;
+  --mhd-text: #1f2430;
+  --mhd-text-muted: #6b7280;
+  --mhd-caution-bg: #fde2ea;
+  --mhd-caution-border: #f7b8cf;
+  --mhd-caution-title: #c2185b;
+  --mhd-caution-icon-bg: #e8487d;
+  --mhd-badge-bg: #2c7be5;
+  --mhd-radius: 10px;
+
+  display: block;
+  font-family: Roboto, 'Helvetica Neue', Arial, sans-serif;
+  color: var(--mhd-text);
+  width: min(620px, 92vw);
+}
+
+.mhd-dialog {
+  display: flex;
+  flex-direction: column;
+  max-height: 90vh;
+}
+
+// ---------- Header ----------
+.mhd-dialog__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 18px 22px 14px;
+  border-bottom: 1px solid var(--mhd-border);
+}
+
+.mhd-dialog__heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+
+  h2 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+}
+
+.mhd-dialog__edit-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  color: var(--mhd-text);
+  flex-shrink: 0;
+}
+
+.mhd-badge {
+  display: inline-block;
+  background: var(--mhd-badge-bg);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  padding: 3px 10px;
+  border-radius: 5px;
+  margin-left: 4px;
+}
+
+.mhd-dialog__close {
+  color: var(--mhd-text-muted);
+  margin-top: -4px;
+}
+
+// ---------- Body ----------
+.mhd-dialog__body {
+  padding: 18px 22px 22px;
+  overflow-y: auto;
+}
+
+.mhd-section-label {
+  font-size: 14px;
+  margin: 0 0 16px;
+
+  em {
+    font-style: italic;
+    color: var(--mhd-text-muted);
+  }
+}
+
+// ---------- Caution box ----------
+.mhd-caution {
+  display: flex;
+  gap: 14px;
+  background: var(--mhd-caution-bg);
+  border: 1px solid var(--mhd-caution-border);
+  border-radius: var(--mhd-radius);
+  padding: 16px 18px;
+  margin-bottom: 22px;
+}
+
+.mhd-caution__icon {
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--mhd-caution-icon-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  mat-icon {
+    color: #fff;
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.mhd-caution__text {
+  h3 {
+    margin: 0 0 6px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--mhd-caution-title);
+  }
+
+  p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--mhd-caution-title);
+  }
+}
+
+// ---------- Fields ----------
+.mhd-field {
+  margin-bottom: 18px;
+}
+
+.mhd-field__label {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--mhd-text);
+
+  .req {
+    color: #d6336c;
+  }
+}
+
+.mhd-field__control {
+  width: 100%;
+}
+
+.mhd-field__hint {
+  margin: 4px 2px 0;
+  font-size: 12px;
+  color: var(--mhd-text-muted);
+}
+
+// ---------- Radio group ----------
+.mhd-radio-group {
+  display: flex;
+  gap: 28px;
+  margin-top: 4px;
+
+  ::ng-deep .mat-mdc-radio-button .mdc-radio__background .mdc-radio__outer-circle,
+  ::ng-deep .mat-mdc-radio-checked .mdc-radio__background .mdc-radio__outer-circle {
+    border-color: var(--mhd-purple);
+  }
+
+  ::ng-deep .mat-mdc-radio-checked .mdc-radio__background .mdc-radio__inner-circle {
+    background-color: var(--mhd-purple);
+  }
+}
+
+// ---------- Get HRMS OTP button + reveal ----------
+.mhd-get-otp-btn {
+  background: var(--mhd-purple);
+  color: #fff;
+  border-radius: 22px;
+  padding: 0 24px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  &:disabled {
+    opacity: 0.75;
+  }
+
+  mat-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+  }
+}
+
+.mhd-otp-reveal {
+  margin-top: 16px;
+  animation: fade-in 0.18s ease;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(2px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.mhd-resend-link {
+  color: var(--mhd-purple);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 0 4px;
+  min-width: 0;
+
+  &:disabled {
+    color: var(--mhd-text-muted);
+  }
+}
+
+// ---------- Footer actions ----------
+.mhd-dialog__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 8px;
+  padding-top: 18px;
+  border-top: 1px solid var(--mhd-border);
+}
+
+.mhd-authenticate-btn {
+  background: var(--mhd-purple);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 6px;
+  padding: 0 18px;
+
+  &:disabled {
+    opacity: 0.75;
+  }
+
+  mat-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+  }
+}
+
+.btn-spinner {
+  display: inline-block;
+
+  ::ng-deep circle {
+    stroke: #fff;
+  }
+}

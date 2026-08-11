@@ -1,0 +1,148 @@
+<div class="cm-page">
+
+  <!-- Title bar -->
+  <div class="cm-title-bar">
+    <div class="cm-title-bar__left">
+      <mat-icon>mail</mat-icon>
+      <span>COMPOSE MESSAGE</span>
+    </div>
+    <button mat-flat-button class="cm-back-btn" (click)="onBackToInbox()">
+      <mat-icon>inbox</mat-icon> Back to Inbox
+    </button>
+  </div>
+
+  <!-- Note banner -->
+  <div class="cm-note-banner">
+    <p class="cm-note-banner__title">Note:</p>
+    <ol>
+      <li>Whenever a request for unlocking of Land Holding is sent, Kindly share Land Custodians Loginid and Designation.</li>
+      <li>Whenever a request for unlocking of Encroachment is sent, Kindly share Encroachment ID. If all records of an Land Custodian will be unlocked then share that Land Custodians Loginid and Designation.</li>
+    </ol>
+  </div>
+
+  <form [formGroup]="form" (ngSubmit)="onSend()" class="cm-form">
+
+    <!-- User Basic Details -->
+    <div class="cm-section">
+      <span class="cm-section__label">User Basic Details :</span>
+
+      <div class="cm-grid cm-grid--3col">
+        <mat-form-field appearance="outline" class="cm-field">
+          <mat-label>Designation <span class="req">*</span></mat-label>
+          <input matInput formControlName="designation" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="cm-field">
+          <mat-label>Mobile No. <span class="req">*</span></mat-label>
+          <input matInput formControlName="mobileNo" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="cm-field">
+          <mat-label>Email Id <span class="req">*</span></mat-label>
+          <input matInput formControlName="emailId" />
+        </mat-form-field>
+      </div>
+
+      <div class="cm-grid cm-grid--1col">
+        <mat-form-field appearance="outline" class="cm-field cm-field--select">
+          <mat-label>Message Type <span class="req">*</span></mat-label>
+          <mat-select formControlName="messageType">
+            <mat-option *ngFor="let t of messageTypes" [value]="t">{{ t }}</mat-option>
+          </mat-select>
+          <mat-error *ngIf="form.get('messageType')?.hasError('required')">Required</mat-error>
+        </mat-form-field>
+      </div>
+
+      <div class="cm-chars-row">
+        <span>Remaining Characters: <strong class="cm-chars-count">{{ remainingChars }}</strong></span>
+        <span class="cm-chars-label">Message:</span>
+      </div>
+      <mat-form-field appearance="outline" class="cm-field cm-field--full cm-textarea-field">
+        <textarea
+          matInput
+          formControlName="message"
+          placeholder="Write message"
+          rows="7"
+          [maxlength]="maxChars">
+        </textarea>
+        <mat-error *ngIf="form.get('message')?.hasError('required')">Message is required</mat-error>
+      </mat-form-field>
+    </div>
+
+    <!-- Upload Document table -->
+    <div class="cm-section cm-section--upload">
+      <div class="cm-upload-header">
+        <span class="cm-upload-header__doc">Upload Document:</span>
+        <span class="cm-upload-header__action">Actions</span>
+      </div>
+
+      <div class="cm-upload-row" *ngFor="let row of documentRows; let i = index">
+        <div class="cm-upload-row__file">
+          <mat-icon class="cm-upload-row__icon">cloud_upload</mat-icon>
+          <span class="cm-upload-row__name">{{ row.fileName || 'Choose file' }}</span>
+          <label class="cm-browse-btn">
+            Browse
+            <input type="file" hidden (change)="onFileChange($event, row.id)" />
+          </label>
+        </div>
+        <div class="cm-upload-row__actions">
+          <button
+            mat-stroked-button
+            type="button"
+            class="cm-delete-btn"
+            *ngIf="i > 0"
+            (click)="deleteRow(row.id)">
+            <mat-icon>delete</mat-icon> Delete Row
+          </button>
+        </div>
+      </div>
+
+      <button mat-flat-button type="button" class="cm-add-row-btn" (click)="addRow()">
+        <mat-icon>add_circle</mat-icon> Add Row
+      </button>
+    </div>
+
+    <!-- Send section -->
+    <div class="cm-section cm-section--send">
+      <span class="cm-section__label cm-section__label--send">Send :</span>
+
+      <div class="cm-send-body">
+        <mat-radio-group formControlName="sendTo" class="cm-radio-group">
+          <mat-radio-button value="otherRailways">Other Railways</mat-radio-button>
+        </mat-radio-group>
+
+        <div class="cm-send-selects">
+          <div class="cm-send-select-row">
+            <label class="cm-send-label">Railway:</label>
+            <mat-form-field appearance="outline" class="cm-send-field">
+              <mat-select formControlName="railway">
+                <mat-option value="">-Select One-</mat-option>
+                <mat-option *ngFor="let r of railways" [value]="r">{{ r }}</mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+          <div class="cm-send-select-row">
+            <label class="cm-send-label">Division:</label>
+            <mat-form-field appearance="outline" class="cm-send-field">
+              <mat-select formControlName="division">
+                <mat-option *ngFor="let d of divisions" [value]="d">{{ d }}</mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+        </div>
+      </div>
+
+      <!-- <button mat-flat-button type="submit" class="cm-send-btn" [disabled]="sending">
+        <mat-icon>check</mat-icon>
+        {{ sending ? 'Sending…' : 'Send' }}
+      </button> -->
+       <div class="apd-dialog__actions">
+        <button mat-flat-button type="button" class="apd-close-btn" (click)="onBackToInbox()">Cancel</button>
+        <button mat-flat-button type="submit" class="apd-save-btn" [disabled]="sending">
+          {{ sending ? 'Sending…' : 'Send' }}
+        </button>
+      </div>
+    </div>
+
+  </form>
+</div>

@@ -1,0 +1,68 @@
+<div class="nav-dropdown">
+  <button
+    type="button"
+    class="nav-dropdown__trigger"
+    [class.nav-dropdown__trigger--open]="isOpen"
+    (click)="toggleDropdown()"
+  >
+    <ng-content select="[icon]"></ng-content>
+
+    <span>{{ label }}</span>
+
+    <svg
+      class="chevron"
+      viewBox="0 0 20 20"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M5 7.5L10 12.5L15 7.5"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+  </button>
+
+  <div class="nav-dropdown__panel" *ngIf="isOpen">
+
+    <ng-container *ngFor="let item of items">
+
+      <button
+        type="button"
+        class="nav-dropdown__item"
+        [class.nav-dropdown__item--active]="expandedItem === item.label"
+        (click)="toggleChild(item, $event)"
+      >
+        <span>{{ item.label }}</span>
+
+        <span
+          *ngIf="item.children?.length"
+          class="nav-dropdown__arrow"
+        >
+          {{ expandedItem === item.label ? '▾' : '▸' }}
+        </span>
+      </button>
+
+      <div
+        class="nav-dropdown__children"
+        *ngIf="
+          expandedItem === item.label &&
+          item.children?.length
+        "
+      >
+        <button
+          type="button"
+          class="nav-dropdown__child"
+          *ngFor="let child of item.children"
+          (click)="selectItem(child, $event)"
+        >
+          {{ child.label }}
+        </button>
+      </div>
+
+    </ng-container>
+
+  </div>
+</div>

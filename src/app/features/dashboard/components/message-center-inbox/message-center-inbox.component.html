@@ -1,0 +1,155 @@
+
+<div class="mci-card">
+
+  <!-- Title bar -->
+  <div class="mci-title-bar">
+    <div class="mci-title-bar__left">
+      <mat-icon>mail</mat-icon>
+      <span>MESSAGE CENTER INBOX</span>
+    </div>
+    <span class="mci-title-bar__date">{{ currentMonthLabel }}</span>
+  </div>
+
+  <div class="mci-panel">
+
+    <!-- ============== Top toolbar ============== -->
+    <div class="mci-toolbar">
+      <!-- Compose -->
+      <button mat-flat-button class="mci-btn mci-btn--compose" (click)="onCompose()">
+        <mat-icon>mail</mat-icon> Compose
+      </button>
+
+      <!-- Month navigation -->
+      <div class="mci-month-nav">
+        <button mat-flat-button class="mci-btn mci-btn--nav" [disabled]="!canGoPrev" (click)="goToPrevMonth()">
+          <mat-icon>keyboard_double_arrow_left</mat-icon> Prev
+        </button>
+        <mat-form-field appearance="outline" class="mci-month-select">
+          <mat-select [value]="selectedMonth" (selectionChange)="onMonthDropdownChange($event.value)">
+            <mat-option *ngFor="let opt of monthOptions" [value]="opt.value">{{ opt.label }}</mat-option>
+          </mat-select>
+        </mat-form-field>
+        <button mat-flat-button class="mci-btn mci-btn--nav" [disabled]="!canGoNext" (click)="goToNextMonth()">
+          Next <mat-icon>keyboard_double_arrow_right</mat-icon>
+        </button>
+      </div>
+
+      <!-- Right action buttons -->
+      <div class="mci-toolbar__right">
+        <button mat-flat-button class="mci-btn mci-btn--suggestions" (click)="onListOfSuggestions()">
+          List of Suggestions
+        </button>
+        <button mat-flat-button class="mci-btn mci-btn--statics" (click)="onMessageStatics()">
+          Message Statics
+        </button>
+      </div>
+    </div>
+
+    <!-- ============== Search + Show entries ============== -->
+    <div class="mci-sub-toolbar">
+      <mat-form-field appearance="outline" class="mci-search">
+        <mat-icon matPrefix>search</mat-icon>
+        <input matInput type="text" placeholder="Search" (keyup)="applyFilter($event)" autocomplete="off" />
+      </mat-form-field>
+
+      <div class="mci-show-entries">
+        <!-- <span class="mci-show-label">Show</span>
+        <mat-form-field appearance="outline" class="mci-show-select">
+          <mat-select [value]="pageSize" (selectionChange)="onPageSizeChange($event.value)">
+            <mat-option [value]="10">10</mat-option>
+            <mat-option [value]="25">25</mat-option>
+            <mat-option [value]="50">50</mat-option>
+            <mat-option [value]="100">100</mat-option>
+          </mat-select>
+        </mat-form-field>
+        <span class="mci-show-label">entries</span> -->
+      </div>
+    </div>
+
+    <!-- ============== Table ============== -->
+    <div class="mci-table-wrap">
+      <table mat-table [dataSource]="dataSource" matSort class="mci-table">
+
+        <ng-container matColumnDef="srNo">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header class="col-center col-srno">Sr. No.</th>
+          <td mat-cell *matCellDef="let row" class="col-center">{{ row.srNo }}.</td>
+        </ng-container>
+
+        <ng-container matColumnDef="messageNo">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header class="col-msgno">Message No</th>
+          <td mat-cell *matCellDef="let row" class="col-msgno">{{ row.messageNo }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="date">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header class="col-date">Date</th>
+          <td mat-cell *matCellDef="let row" class="col-date">{{ row.date }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="designation">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header class="col-designation ">Designation (Loginid)</th>
+          <td mat-cell *matCellDef="let row" class="col-designation ">
+            <span class="mci-designation">{{ row.designation }}</span>
+            <span class="mci-loginid">({{ row.loginId }})</span>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="messageType">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header class="col-messageType ">Message Type</th>
+          <td mat-cell *matCellDef="let row" class="col-messageType ">
+            <span class="mci-type-badge">{{ row.messageType }}</span>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="divisionCode">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header class="col-center col-div">Division Code</th>
+          <td mat-cell *matCellDef="let row" class="col-center col-div">{{ row.divisionCode }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="message">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Message</th>
+          <td mat-cell *matCellDef="let row" class="col-message">{{ row.message }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="resolvedStatus">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header class="col-center col-status">Resolved Status</th>
+          <td mat-cell *matCellDef="let row" class="col-center col-status cursor-pointer" (click)="openDialog()">
+            <span *ngIf="row.resolvedStatus" class="mci-status-badge"
+              [class.mci-status-badge--resolved]="row.resolvedStatus === 'Resolved'"
+              [class.mci-status-badge--pending]="row.resolvedStatus === 'Pending'">
+              {{ row.resolvedStatus }}
+            </span>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+        <tr class="mat-row mci-table__empty-row" *matNoDataRow>
+          <td class="mat-cell" [attr.colspan]="displayedColumns.length">
+            <div class="mci-table__empty">
+              <mat-icon>inbox</mat-icon>
+              <span>No messages in inbox</span>
+            </div>
+          </td>
+        </tr>
+      </table>
+
+      <div class="mci-table__loading" *ngIf="loading">
+        <mat-spinner diameter="32"></mat-spinner>
+      </div>
+    </div>
+
+    <!-- Paginator -->
+    <mat-paginator
+      [length]="totalElements"
+      [pageIndex]="pageIndex"
+      [pageSize]="pageSize"
+      [pageSizeOptions]="[10, 25, 50, 100]"
+      [hidePageSize]="true"
+      showFirstLastButtons
+      (page)="onPageChange($event)"
+      aria-label="Select page of inbox messages">
+    </mat-paginator>
+
+  </div>
+</div>

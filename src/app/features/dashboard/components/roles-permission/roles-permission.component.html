@@ -1,0 +1,104 @@
+<div class="rp-card">
+
+  <!-- Page header -->
+  <div class="rp-card__title-bar">
+    <mat-icon>format_list_bulleted</mat-icon>
+    <h2>Roles Permission</h2>
+    <div class="rp-card__title-icons">
+      <!-- <mat-icon class="rp-icon-lock" matTooltip="Locked">lock</mat-icon>
+      <span class="rp-icon-dot"></span>
+      <button mat-icon-button aria-label="More options">
+        <mat-icon>more_vert</mat-icon>
+      </button> -->
+    </div>
+  </div>
+
+  <div class="rp-card__panel">
+
+    <!-- ============== Toolbar ============== -->
+    <div class="rp-toolbar">
+      <mat-form-field appearance="outline" class="rp-search">
+        <mat-icon matPrefix>search</mat-icon>
+        <input matInput type="text" placeholder="Search" (keyup)="applyFilter($event)" autocomplete="off" />
+      </mat-form-field>
+
+      <div class="rp-toolbar__right">
+        <!-- <button mat-stroked-button class="rp-toolbar-btn">
+          Column Visibility <mat-icon iconPositionEnd>arrow_drop_down</mat-icon>
+        </button> -->
+        <button mat-stroked-button class="rp-toolbar-btn rp-toolbar-btn--csv" (click)="exportCsv()">CSV</button>
+        <button mat-stroked-button class="rp-toolbar-btn rp-toolbar-btn--copy" (click)="copyToClipboard()">Copy</button>
+        <button mat-icon-button class="rp-print-btn" (click)="printTable()" aria-label="Print">
+          <mat-icon>print</mat-icon>
+        </button>
+      </div>
+    </div>
+
+    <!-- ============== Table ============== -->
+    <div class="rp-table-wrap">
+      <table mat-table [dataSource]="dataSource" matSort class="rp-table">
+
+        <ng-container matColumnDef="srNo">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header class="col-srno">Sr. No.</th>
+          <td mat-cell *matCellDef="let row" class="col-srno">{{ row.srNo }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="permission">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header class="col-permission">Permission</th>
+          <td mat-cell *matCellDef="let row" class="col-permission">
+            <span class="rp-permission-text">{{ row.permission }}</span>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="roles">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Roles</th>
+          <td mat-cell *matCellDef="let row" class="col-roles">
+            <span class="rp-role-chip" *ngFor="let role of row.roles; let last = last">
+              {{ role }}<span *ngIf="!last">, </span>
+            </span>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="action">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header class="col-action">Action</th>
+          <td mat-cell *matCellDef="let row" class="col-action">
+            <button mat-flat-button class="rp-update-btn" (click)="openUpdatePermission(row)">Update</button>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+        <!-- Empty state -->
+        <tr class="mat-row rp-table__empty-row" *matNoDataRow>
+          <td class="mat-cell" [attr.colspan]="displayedColumns.length">
+            <div class="rp-table__empty">
+              <mat-icon>inbox</mat-icon>
+              <span>No data available in table</span>
+            </div>
+          </td>
+        </tr>
+      </table>
+
+      <div class="rp-table__loading" *ngIf="loading">
+        <mat-spinner diameter="32"></mat-spinner>
+      </div>
+    </div>
+
+    <!-- Paginator (Material) — server-side -->
+    <mat-paginator
+      [length]="totalElements"
+      [pageIndex]="pageIndex"
+      [pageSize]="pageSize"
+      [pageSizeOptions]="[10, 25, 50, 100]"
+      [hidePageSize]="true"
+      showFirstLastButtons
+      (page)="onPageChange($event)"
+      aria-label="Select page of roles permissions">
+    </mat-paginator>
+
+    <!-- ============== Add Permission ============== -->
+    <button mat-flat-button class="rp-add-btn" (click)="openAddPermission()">Add Permission</button>
+
+  </div>
+</div>

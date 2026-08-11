@@ -1,0 +1,187 @@
+// ============================================================
+// OTP Authentication Dialog — styles
+// Open with panelClass: 'otp-dialog-panel'
+// ============================================================
+
+:host {
+  --otp-header-bg: #2c6fad;
+  --otp-border: #e3e7ee;
+  --otp-text: #1f2430;
+  --otp-text-muted: #5a6270;
+  --otp-verify-bg: #7b5ea7;     // purple — matches screenshot
+  --otp-resend-bg: #4ab8c8;     // teal/cyan — matches screenshot
+  --otp-logoff-bg: #5b9bd5;     // blue — matches screenshot
+  --otp-radius: 8px;
+
+  display: block;
+  font-family: Roboto, 'Helvetica Neue', Arial, sans-serif;
+  color: var(--otp-text);
+  width: min(480px, 92vw);
+  
+}
+:root {
+  --otp-verify-bg: #2563eb;
+  --otp-resend-bg: #f59e0b;
+  --otp-logoff-bg: #64748b;
+}
+
+.otp-dialog {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--otp-radius);
+  overflow: hidden;
+}
+
+// ---------- Header ----------
+.otp-dialog__header {
+  background: var(--otp-header-bg);
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+
+  &-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+
+    mat-icon {
+      font-size: 18px;
+      width: 18px;
+      height: 18px;
+    }
+  }
+}
+
+// ---------- Body ----------
+.otp-dialog__body {
+  padding: 22px 22px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: #fff;
+}
+
+// ---------- Info rows ----------
+.otp-info-row {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--otp-text-muted);
+
+  p {
+    margin: 0;
+
+    strong { color: var(--otp-text); }
+  }
+
+  .otp-info-row__icon--info {
+    // color: #2c6fad;
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .otp-info-row__icon--phone {
+    color: var(--otp-text-muted);
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+}
+
+// ---------- OTP label ----------
+.otp-field-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+
+  mat-icon {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+    color: var(--otp-text-muted);
+    transform: rotate(-45deg);
+  }
+}
+
+// ---------- OTP input ----------
+.otp-input-field {
+  width: 100%;
+
+  ::ng-deep .mat-mdc-form-field-infix {
+    min-height: 0;
+  }
+
+  ::ng-deep input {
+    font-size: 15px;
+    letter-spacing: 2px;
+  }
+}
+
+// ---------- Buttons ----------
+.otp-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.otp-btn {
+
+  &--verify {
+    background: #2F6FB2 !important;
+    color: #fff !important;
+    border: 1px solid #2F6FB2;
+
+    &:hover:not(:disabled) {
+      background: #275f97 !important;
+    }
+  }
+
+  &--resend {
+    background: #fff !important;
+    color: #2F6FB2 !important;
+    border: 1px solid #2F6FB2 !important;
+
+    &:hover:not(:disabled) {
+      background: #eef5fc !important;
+    }
+  }
+
+  &--logoff {
+    background: #fff !important;
+    color: #6b7280 !important;
+    border: 1px solid #cbd5e1 !important;
+
+    &:hover:not(:disabled) {
+      background: #f8fafc !important;
+    }
+  }
+}
+
+.otp-btn__spinner {
+  display: inline-block;
+
+  ::ng-deep circle {
+    stroke: currentColor !important;
+  }
+}
+.otp-logoff-row {
+  margin-top: 4px;
+}
+.otp-btn:disabled {
+  cursor: not-allowed !important;
+  pointer-events: auto !important;
+}

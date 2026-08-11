@@ -1,0 +1,250 @@
+// ============================================================
+// Roles Permission — page component styles
+// ============================================================
+
+:host {
+  --rp-primary: #5b7fd6;
+  --rp-header-bg: #f5b561;       // orange/peach header band, matches screenshot
+  --rp-border: #e3e7ee;
+  --rp-text: #1f2430;
+  --rp-text-muted: #6b7280;
+  --rp-bg-subtle: #f8f9fc;
+  --rp-radius: 10px;
+  --rp-empty: #d6336c;
+  --rp-link: #2c7be5;
+  --rp-lock: #e8487d;
+  --lhs-border: #e3e7ee;
+  --lhs-text-muted: #6b7280;
+  display: block;
+  font-family: Roboto, 'Helvetica Neue', Arial, sans-serif;
+  color: var(--rp-text);
+}
+
+.rp-card {
+  background: #fff;
+  border: 1px solid var(--rp-border);
+  border-radius: var(--rp-radius);
+  overflow: hidden;
+}
+
+// ---------- Title bar ----------
+.rp-card__title-bar {
+ display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--lhs-border);
+
+  mat-icon {
+    color: var(--lhs-text-muted);
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+  }
+}
+
+.rp-card__title-icons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.rp-icon-lock {
+  color: var(--rp-lock);
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+}
+
+.rp-icon-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #f0ad4e;
+}
+
+.rp-card__panel {
+  padding: 18px 20px 22px;
+}
+
+// ---------- Toolbar ----------
+.rp-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.rp-search {
+  width: 280px;
+
+  ::ng-deep .mat-mdc-text-field-wrapper {
+    height: 42px;
+  }
+
+  ::ng-deep .mat-mdc-form-field-infix {
+    min-height: 0;
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+
+  mat-icon[matPrefix] {
+    color: var(--rp-text-muted);
+    margin-right: 6px;
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+  }
+}
+
+.rp-toolbar__right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.rp-toolbar-btn {
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 32px;
+  padding: 0 14px;
+  border-radius: 6px;
+  color: var(--rp-text);
+  border-color: var(--rp-border);
+
+  mat-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+  }
+
+  &--csv,
+  &--copy {
+    color: var(--rp-text);
+  }
+}
+
+.rp-print-btn {
+  color: var(--rp-text-muted);
+}
+
+// ---------- Table ----------
+.rp-table-wrap {
+  position: relative;
+  overflow-x: auto;
+  border: 1px solid var(--rp-border);
+  border-radius: var(--rp-radius);
+}
+
+.rp-table {
+  width: 100%;
+
+  th.mat-mdc-header-cell {
+    background: #1f2f5c;
+    color: #ffff;
+    font-size: 1.05rem;;
+    white-space: nowrap;
+    padding: 10px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+  }
+
+  td.mat-mdc-cell {
+    font-size: 13px;
+    color: var(--rp-text);
+    padding: 12px 14px;
+    vertical-align: top;
+  }
+
+  .col-srno {
+    width: 70px;
+  }
+
+  .col-permission {
+    width: 220px;
+  }
+
+  .col-action {
+    width: 110px;
+    text-align: center;
+  }
+
+  .rp-permission-text {
+    color: var(--rp-link);
+  }
+
+  .rp-role-chip {
+    color: var(--rp-link);
+    font-size: 12.5px;
+    line-height: 1.6;
+  }
+
+  tr.mat-mdc-row:hover {
+    background: var(--rp-bg-subtle);
+  }
+}
+
+.rp-update-btn {
+  background: var(--rp-primary);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 600;
+  border-radius: 6px;
+  padding: 0 18px;
+  line-height: 32px;
+}
+
+.rp-table__empty-row {
+  height: 140px;
+
+  td {
+    text-align: center;
+    border-bottom: none;
+  }
+}
+
+.rp-table__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--rp-empty);
+  font-size: 16px;
+  font-weight: 500;
+
+  mat-icon {
+    font-size: 28px;
+    width: 28px;
+    height: 28px;
+    opacity: 0.6;
+  }
+}
+
+.rp-table__loading {
+  display: flex;
+  justify-content: center;
+  padding: 24px 0;
+}
+
+// ---------- Paginator ----------
+mat-paginator {
+  margin-top: 8px;
+  background: transparent;
+}
+
+// ---------- Add Permission button ----------
+.rp-add-btn {
+  background-color: #3f51b5 !important;
+  color: #fff !important;
+  border-radius: 4px;
+  padding: 0 22px;
+  margin-top: 16px;
+}

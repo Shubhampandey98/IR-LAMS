@@ -1,0 +1,73 @@
+.top-nav {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  height: 56px;
+  padding: 0 24px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--color-mist);
+}
+
+.icon-only {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: none;
+  background: transparent;
+  color: var(--color-track-steel);
+  border-radius: 50%;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.icon-only svg {
+  width: 18px;
+  height: 18px;
+}
+
+.icon-only:hover {
+  background: #f1f2f6;
+  color: var(--color-indigo-night-2);
+}
+
+.top-nav__menus {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  flex: 1;
+  height: 100%;
+}
+
+.top-nav__actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hrms-pill {
+  height: 34px;
+  padding: 0 18px;
+  border: none;
+  border-radius: 999px;
+  background: var(--color-accent-purple);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.84rem;
+  cursor: pointer;
+}
+
+.hrms-pill:hover {
+  background: #5b35a0;
+}
+
+@media (max-width: 980px) {
+  .top-nav {
+    overflow-x: auto;
+  }
+
+  .top-nav__menus {
+    gap: 18px;
+  }
+}

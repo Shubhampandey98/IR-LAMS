@@ -1,0 +1,80 @@
+<div class="chart-card">
+  <h3 class="chart-card__title">Land Asset Details</h3>
+
+  <div class="chart-card__scroller">
+    <svg [attr.viewBox]="'0 0 ' + chartWidth + ' ' + chartHeight" [style.minWidth.px]="chartWidth">
+      <defs>
+        <pattern id="hatchRed" patternUnits="userSpaceOnUse" width="4" height="4" patternTransform="rotate(45)">
+          <rect class="hatch-base" width="4" height="4" />
+          <line x1="0" y1="0" x2="0" y2="4" stroke="#ffffff" stroke-width="1" opacity="0.55" />
+        </pattern>
+      </defs>
+
+      <!-- y-axis title -->
+      <text
+        class="axis-title"
+        [attr.x]="-(topMargin + plotHeight / 2)"
+        y="14"
+        transform="rotate(-90)"
+      >Area (In Hectare)</text>
+
+      <!-- gridlines + tick labels -->
+      <g>
+        <ng-container *ngFor="let tick of ticks">
+          <line
+            class="gridline"
+            [attr.x1]="leftMargin"
+            [attr.x2]="leftMargin + plotWidth"
+            [attr.y1]="tick.y"
+            [attr.y2]="tick.y"
+          />
+          <text class="tick-label" [attr.x]="leftMargin - 8" [attr.y]="tick.y + 3">{{ tick.label }}</text>
+        </ng-container>
+      </g>
+
+      <!-- bars -->
+      <g>
+        <ng-container *ngFor="let bar of bars">
+          <rect
+            class="bar bar--land"
+            [attr.x]="bar.land.x"
+            [attr.y]="bar.land.y"
+            [attr.width]="barWidth"
+            [attr.height]="bar.land.h"
+           [matTooltip]="getLandTooltip(bar)"
+          />
+          <rect
+            class="bar bar--vacant"
+            [attr.x]="bar.vacant.x"
+            [attr.y]="bar.vacant.y"
+            [attr.width]="barWidth"
+            [attr.height]="bar.vacant.h"
+            [matTooltip]="getVacantTooltip(bar)"
+          />
+          <rect
+            class="bar bar--encroached"
+            [attr.x]="bar.encroached.x"
+            [attr.y]="bar.encroached.y"
+            [attr.width]="barWidth"
+            [attr.height]="bar.encroached.h"
+            [matTooltip]="getEncroachedTooltip(bar)"
+          />
+          <text
+            class="category-label"
+            [attr.x]="bar.labelX"
+            [attr.y]="baselineY + 10"
+            [attr.transform]="'rotate(-48 ' + bar.labelX + ' ' + (baselineY + 10) + ')'"
+          >{{ bar.code }}</text>
+        </ng-container>
+      </g>
+
+      <line class="baseline" [attr.x1]="leftMargin" [attr.x2]="leftMargin + plotWidth" [attr.y1]="baselineY" [attr.y2]="baselineY" />
+    </svg>
+  </div>
+
+  <div class="chart-card__legend">
+    <span class="legend-item"><i class="legend-swatch legend-swatch--land"></i>Land Holdings</span>
+    <span class="legend-item"><i class="legend-swatch legend-swatch--vacant"></i>Vacant Plot</span>
+    <span class="legend-item"><i class="legend-swatch legend-swatch--encroached"></i>Encroached Land</span>
+  </div>
+</div>

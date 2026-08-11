@@ -1,0 +1,120 @@
+<div class="mhd-dialog">
+
+  <!-- Header -->
+  <div class="mhd-dialog__header">
+    <div class="mhd-dialog__heading">
+      <mat-icon class="mhd-dialog__edit-icon">edit_note</mat-icon>
+      <h2>
+        Map HRMS ID with IR-LAMS User ID:
+        <span class="mhd-badge">{{ data.irLamsUserId }}</span>
+      </h2>
+    </div>
+    <button mat-icon-button class="mhd-dialog__close" (click)="close()" aria-label="Close dialog">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <div class="mhd-dialog__body">
+    <form [formGroup]="form" (ngSubmit)="onAuthenticateAndMap()">
+
+      <p class="mhd-section-label"> <strong>Enter HRMS Credentials</strong></p>
+
+      <!-- Caution notice -->
+      <div class="mhd-caution">
+        <div class="mhd-caution__icon">
+          <mat-icon>shield</mat-icon>
+        </div>
+        <div class="mhd-caution__text">
+          <h3>Caution !!</h3>
+          <p>
+            Please do not share your HRMS credentials (HRMS ID, HRMS Password and HRMS OTP) with anyone.
+            Please be aware that anyone having these details will be able to access any application for
+            which you have mapped your HRMS ID.
+          </p>
+        </div>
+      </div>
+
+      <!-- HRMS ID -->
+      <div class="mhd-field">
+        <label class="mhd-field__label">HRMS ID <span class="req">*</span></label>
+        <mat-form-field appearance="outline" class="mhd-field__control">
+          <input matInput formControlName="hrmsId" autocomplete="username" placeholder="HRMS ID" />
+          <mat-error *ngIf="form.get('hrmsId')?.hasError('required')">HRMS ID is required</mat-error>
+        </mat-form-field>
+        <!-- <p class="mhd-field__hint">Your unique HRMS ID</p> -->
+      </div>
+
+      <!-- HRMS Password -->
+      <div class="mhd-field">
+        <label class="mhd-field__label">HRMS Password <span class="req">*</span></label>
+        <mat-form-field appearance="outline" class="mhd-field__control">
+          <input matInput [type]="hidePassword ? 'password' : 'text'" formControlName="hrmsPassword" placeholder="HRMS Password" autocomplete="current-password" />
+          <button mat-icon-button matSuffix type="button" (click)="togglePasswordVisibility()" aria-label="Toggle password visibility">
+            <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+          </button>
+          <mat-error *ngIf="form.get('hrmsPassword')?.hasError('required')">HRMS Password is required</mat-error>
+        </mat-form-field>
+      </div>
+
+      <!-- Do you have HRMS OTP for today? -->
+      <div class="mhd-field">
+        <label class="mhd-field__label">Do you have HRMS OTP for today ? <span class="req">*</span></label>
+        <mat-radio-group formControlName="hasOtpToday" class="mhd-radio-group">
+          <mat-radio-button value="yes">Yes</mat-radio-button>
+          <mat-radio-button value="no">No</mat-radio-button>
+        </mat-radio-group>
+      </div>
+
+      <!-- ===== Case: hasOtpToday = 'yes' → plain OTP input ===== -->
+      <div class="mhd-field" *ngIf="!isNoOtpToday">
+        <label class="mhd-field__label">HRMS OTP <span class="req">*</span></label>
+        <mat-form-field appearance="outline" class="mhd-field__control">
+          <input matInput formControlName="hrmsOtp" placeholder="HRMS OTP" autocomplete="one-time-code" />
+          <mat-error *ngIf="form.get('hrmsOtp')?.hasError('required')">HRMS OTP is required</mat-error>
+        </mat-form-field>
+      </div>
+
+      <!-- ===== Case: hasOtpToday = 'no' → Get HRMS OTP button, then reveal OTP input ===== -->
+      <div class="mhd-field" *ngIf="isNoOtpToday">
+        <button
+          mat-flat-button
+          type="button"
+          class="mhd-get-otp-btn"
+          [disabled]="requestingOtp || otpRequested"
+          (click)="onGetHrmsOtp()">
+          <mat-icon *ngIf="!requestingOtp">check</mat-icon>
+          <mat-spinner *ngIf="requestingOtp" diameter="16" class="btn-spinner"></mat-spinner>
+          {{ requestingOtp ? 'Sending OTP…' : (otpRequested ? 'OTP Sent' : 'Get HRMS OTP') }}
+        </button>
+
+        <!-- Revealed once OTP has been requested -->
+        <div class="mhd-otp-reveal" *ngIf="otpRequested">
+          <label class="mhd-field__label">HRMS OTP <span class="req">*</span></label>
+          <mat-form-field appearance="outline" class="mhd-field__control">
+            <input matInput formControlName="hrmsOtp" placeholder="HRMS OTP" autocomplete="one-time-code" />
+            <mat-error *ngIf="form.get('hrmsOtp')?.hasError('required')">HRMS OTP is required</mat-error>
+          </mat-form-field>
+
+          <button
+            mat-button
+            type="button"
+            class="mhd-resend-link"
+            [disabled]="otpResendCooldown > 0 || requestingOtp"
+            (click)="onGetHrmsOtp()">
+            {{ otpResendCooldown > 0 ? 'Resend OTP in ' + otpResendCooldown + 's' : 'Resend OTP' }}
+          </button>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="mhd-dialog__actions">
+        <button mat-stroked-button type="button" (click)="close()">Close</button>
+        <button mat-flat-button type="submit" class="mhd-authenticate-btn" [disabled]="authenticating">
+          <mat-icon *ngIf="!authenticating">check</mat-icon>
+          <mat-spinner *ngIf="authenticating" diameter="16" class="btn-spinner"></mat-spinner>
+          {{ authenticating ? 'Authenticating…' : 'Authenticate and Map' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

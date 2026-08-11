@@ -1,0 +1,177 @@
+<div class="mbd-dialog">
+
+  <!-- Header -->
+  <div class="mbd-header">
+    <div class="mbd-header__left">
+      <mat-icon class="mbd-header__edit-icon">edit_note</mat-icon>
+      <span>MESSAGE CENTER : MESSAGE BODY AND TRAILS</span>
+    </div>
+    <button mat-icon-button class="mbd-header__close" (click)="close()" aria-label="Close">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <div class="mbd-body">
+
+    <!-- Reply toggle button -->
+    <button mat-flat-button class="mbd-reply-btn" (click)="toggleReply()">
+      <mat-icon>reply</mat-icon>
+      {{ showReply ? 'Cancel Reply' : 'Reply' }}
+    </button>
+
+    <!-- ============ Reply form (visible when showReply = true) ============ -->
+    <div class="mbd-reply-form" *ngIf="showReply">
+      <form [formGroup]="replyForm" (ngSubmit)="onSend()">
+
+        <!-- To: -->
+        <div class="mbd-reply-to">
+          <mat-icon>arrow_forward</mat-icon>
+          <span>To : <strong>{{ toLabel }}</strong></span>
+        </div>
+
+        <!-- Remaining chars + textarea -->
+        <div class="mbd-chars-row">
+          <span>Remaining Characters: <strong class="mbd-chars-count">{{ remainingChars }}</strong></span>
+        </div>
+        <mat-form-field appearance="outline" class="mbd-full-field mbd-textarea-field">
+          <textarea
+            matInput
+            formControlName="replyMessage"
+            rows="5"
+            [maxlength]="maxChars">
+          </textarea>
+          <mat-error *ngIf="replyForm.get('replyMessage')?.hasError('required')">Reply message is required</mat-error>
+        </mat-form-field>
+
+        <!-- Upload Document -->
+        <div class="mbd-upload-box">
+          <div class="mbd-upload-header">
+            <span class="mbd-upload-header__doc">Upload Document:</span>
+            <span class="mbd-upload-header__action">Actions</span>
+          </div>
+
+          <div class="mbd-upload-row" *ngFor="let row of documentRows; let i = index">
+            <div class="mbd-upload-row__file">
+              <mat-icon class="mbd-upload-row__icon">cloud_upload</mat-icon>
+              <span class="mbd-upload-row__name">{{ row.fileName || 'Choose file' }}</span>
+              <label class="mbd-browse-btn">
+                Browse
+                <input type="file" hidden (change)="onFileChange($event, row.id)" />
+              </label>
+            </div>
+            <div class="mbd-upload-row__actions">
+              <button mat-stroked-button type="button" class="mbd-delete-btn" *ngIf="i > 0" (click)="deleteRow(row.id)">
+                <mat-icon>delete</mat-icon> Delete Row
+              </button>
+            </div>
+          </div>
+
+          <button mat-flat-button type="button" class="mbd-add-row-btn" (click)="addRow()">
+            <mat-icon>add_circle</mat-icon> Add Row
+          </button>
+        </div>
+
+        <!-- Resolve Status row -->
+        <div class="mbd-resolve-row">
+          <div class="mbd-resolve-field">
+            <label class="mbd-resolve-label">Resolve Status</label>
+            <mat-form-field appearance="outline" class="mbd-resolve-select">
+              <mat-select formControlName="resolveStatus">
+                <mat-option *ngFor="let s of resolveStatusOptions" [value]="s">{{ s }}</mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+
+          <div class="mbd-resolve-field">
+            <label class="mbd-resolve-label">Resolved By</label>
+            <mat-form-field appearance="outline" class="mbd-resolve-input">
+              <input matInput formControlName="resolvedBy" placeholder="Resolved By" />
+            </mat-form-field>
+          </div>
+
+          <label class="mbd-suggestion-check">
+            <input type="checkbox" formControlName="markAsSuggestion" />
+            Mark this message as Suggestion
+          </label>
+        </div>
+
+        <!-- Send button -->
+        <button mat-flat-button type="submit" class="mbd-send-btn" [disabled]="sending">
+          <mat-icon>check</mat-icon>
+          {{ sending ? 'Sending…' : 'Send' }}
+        </button>
+
+      </form>
+    </div>
+
+    <!-- ============ Message details card ============ -->
+    <div class="mbd-msg-card">
+      <div class="mbd-msg-meta mbd-msg-meta--row1">
+        <span><strong>From :</strong> {{ data.message.from }}</span>
+        <span><strong>Division :</strong> {{ data.message.division }}</span>
+        <span><strong>Application No :</strong> {{ data.message.applicationNo || '-' }}</span>
+        <span class="mbd-msg-meta__date"><strong>Date :</strong> {{ data.message.date }}</span>
+      </div>
+      <div class="mbd-msg-meta mbd-msg-meta--row2">
+        <span><strong>Message Type:</strong> {{ data.message.messageType }}</span>
+        <span><strong>Message No :</strong> {{ data.message.messageNo }}</span>
+      </div>
+      <div class="mbd-msg-meta mbd-msg-meta--row3">
+        <span><strong>Mob. No. :</strong> {{ data.message.mobNo }}</span>
+        <span><strong>Email :</strong> {{ data.message.email }}</span>
+      </div>
+      <div class="mbd-msg-body">
+        <textarea readonly rows="7" class="mbd-msg-textarea">{{ data.message.body }}</textarea>
+      </div>
+
+      <!-- Attachments -->
+      <div class="mbd-attachments">
+        <div class="mbd-attachments__header">Attachments</div>
+        <div class="mbd-attachments__body">
+          <ng-container *ngIf="data.message.attachments?.length; else noAttach">
+            <a *ngFor="let att of data.message.attachments" [href]="att" target="_blank" class="mbd-attachment-link">
+              <mat-icon>attach_file</mat-icon>{{ att }}
+            </a>
+          </ng-container>
+          <ng-template #noAttach>
+            <span class="mbd-no-attach">No Attachment(s) available.</span>
+          </ng-template>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ Message Chain ============ -->
+    <div class="mbd-chain">
+      <div class="mbd-chain__header">
+        <mat-icon>link</mat-icon> Message Chain
+      </div>
+      <div class="mbd-chain__body">
+        <ng-container *ngIf="data.chain?.length; else noChain">
+          <div class="mbd-chain-item" *ngFor="let item of data.chain">
+            <div class="mbd-msg-meta mbd-msg-meta--row1">
+              <span><strong>From :</strong> {{ item.from }}</span>
+              <span><strong>Division :</strong> {{ item.division }}</span>
+              <span><strong>Application No :</strong> {{ item.applicationNo || '-' }}</span>
+              <span class="mbd-msg-meta__date"><strong>Date :</strong> {{ item.date }}</span>
+            </div>
+            <div class="mbd-msg-meta mbd-msg-meta--row2">
+              <span><strong>Message Type:</strong> {{ item.messageType }}</span>
+              <span><strong>Message No :</strong> {{ item.messageNo }}</span>
+            </div>
+            <p class="mbd-chain-item__body">{{ item.body }}</p>
+          </div>
+        </ng-container>
+        <ng-template #noChain>
+          <p class="mbd-no-messages">No Messages available.</p>
+        </ng-template>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <div class="mbd-footer">
+    <button mat-flat-button class="mbd-close-btn" (click)="close()">Close</button>
+  </div>
+
+</div>

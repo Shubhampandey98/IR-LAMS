@@ -1,0 +1,250 @@
+
+
+:host {
+  --lhd-primary: #2952a3;
+  --lhd-title: #3a4ac0;
+  --lhd-border: #dfe3ea;
+  --lhd-text: #1f2430;
+  --lhd-text-muted: #6b7280;
+  --lhd-bg-subtle: #f8f9fc;
+  --lhd-badge-bg: #2e9e5b;
+  --lhd-date: #2e9e5b;
+  --lhd-header-bg: #1f2f5c;
+  --lhd-close: #e8748a;
+  --lhd-lock: #e8748a;
+  --lhd-radius: 10px;
+
+  display: block;
+  font-family: Roboto, 'Helvetica Neue', Arial, sans-serif;
+  color: var(--lhd-text);
+  width: min(1000px, 94vw);
+}
+
+.lhd-dialog {
+  display: flex;
+  flex-direction: column;
+  max-height: 88vh;
+}
+
+.lhd-dialog__header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 24px 12px;
+  border-bottom: 2px solid var(--lhd-primary);
+}
+
+.lhd-dialog__title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  // text-transform: uppercase;
+  color: var(--lhd-title);
+}
+
+.lhd-dialog__close {
+  position: absolute;
+  right: 8px;
+  top: 6px;
+  color: var(--lhd-text-muted);
+  transform: scale(0.85);
+}
+
+.lhd-dialog__body {
+  padding: 14px;
+  overflow-y: auto;
+}
+
+.lhd-sheet {
+  border: 1px solid var(--lhd-border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.lhd-title-row {
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--lhd-border);
+  background: #fff;
+
+  &--spaced {
+    margin-top: 10px;
+    border-top: 1px solid var(--lhd-border);
+  }
+}
+
+.lhd-row {
+  border-bottom: 1px solid var(--lhd-border);
+  font-size: 12.5px;
+
+  &--4col {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr 1fr 1.3fr;
+  }
+
+  &--2col {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+  }
+
+  &--note {
+    padding: 7px 12px;
+    font-style: italic;
+    color: var(--lhd-text-muted);
+    background: var(--lhd-bg-subtle);
+  }
+
+  &--grand-total {
+    background: var(--lhd-bg-subtle);
+  }
+}
+
+.lhd-cell {
+  padding: 7px 12px;
+  border-right: 1px solid var(--lhd-border);
+  display: flex;
+  align-items: center;
+
+  &:last-child {
+    border-right: none;
+  }
+
+  &--label {
+    font-weight: 600;
+    color: var(--lhd-text);
+  }
+
+  &--value {
+    color: var(--lhd-text);
+  }
+
+  &--wide {
+    grid-column: span 1;
+  }
+
+  &--num {
+    justify-content: flex-end;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &--bold {
+    font-weight: 700;
+  }
+
+  &--date {
+    color: var(--lhd-date);
+    font-weight: 600;
+    gap: 6px;
+
+    mat-icon {
+      font-size: 14px;
+      width: 14px;
+      height: 14px;
+    }
+  }
+}
+
+.lhd-badge {
+  display: inline-block;
+  background: var(--lhd-badge-bg);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  padding: 2px 10px;
+  border-radius: 12px;
+}
+.lhd-breakup {
+  margin: 14px 12px 12px;
+  border: 1px solid var(--lhd-border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.lhd-breakup__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 14px;
+  font-size: 12.5px;
+  font-weight: 700;
+  border-bottom: 1px solid var(--lhd-border);
+  background: #fff;
+}
+
+.lhd-breakup__lock {
+  color: var(--lhd-lock);
+  font-size: 16px;
+  width: 16px;
+  height: 16px;
+}
+
+.lhd-breakup__table {
+  width: 100%;
+
+  th.mat-mdc-header-cell {
+    background: var(--lhd-header-bg);
+    color: #fff;
+    font-size: 1.2rem;
+    text-align: center;
+    padding: 7px 12px;
+  }
+
+  td.mat-mdc-cell {
+    font-size: 13.5px;
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--lhd-border);
+    text-align: center;
+  }
+
+  .col-center {
+    text-align: center;
+  }
+
+  .col-num {
+    text-align: center;
+  }
+}
+
+.lhd-breakup__total-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  font-size: 13.5px;
+  font-weight: 700;
+  padding: 8px 12px;
+  background: var(--lhd-bg-subtle);
+
+  &::before {
+    content: '';
+  }
+}
+
+.lhd-breakup__total-label {
+  grid-column: 1 / 3;
+  text-align: center;
+}
+
+.lhd-breakup__total-area {
+  text-align: center;
+}
+
+.lhd-breakup__total-mutation {
+  text-align: center;
+}
+
+.lhd-dialog__actions {
+  display: flex;
+  justify-content: flex-end;
+  padding: 12px 18px;
+  border-top: 1px solid var(--lhd-border);
+}
+
+.lhd-close-btn {
+  background: var(--lhd-close);
+  color: #fff;
+  border-radius: 18px;
+  padding: 0 22px;
+}

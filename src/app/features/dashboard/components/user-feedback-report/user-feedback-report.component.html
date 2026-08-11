@@ -1,0 +1,138 @@
+<div class="ufr-card">
+
+  <!-- Page header -->
+  <div class="ufr-card__title-bar">
+    <mat-icon>format_list_bulleted</mat-icon>
+    <h2>User Feedback Report</h2>
+  </div>
+
+  <div class="ufr-card__panel">
+
+    <!-- ============== Date range filter ============== -->
+    <div class="filter-box">
+      <div class="filter-grid">
+        <div class="filter-field">
+          <label class="filter-field__label">Select From Date</label>
+          <mat-form-field appearance="outline" class="date-field">
+            <input matInput [matDatepicker]="fromPicker" [formControl]="fromDateControl" />
+            <mat-datepicker-toggle matPrefix [for]="fromPicker"></mat-datepicker-toggle>
+            <mat-datepicker #fromPicker></mat-datepicker>
+          </mat-form-field>
+          <mat-error *ngIf="fromDateControl.touched && fromDateControl.hasError('required')">
+            From Date is required.
+          </mat-error>
+        </div>
+
+        <div class="filter-field">
+          <label class="filter-field__label">Select To Date</label>
+          <mat-form-field appearance="outline" class="date-field">
+            <input matInput [matDatepicker]="toPicker" [formControl]="toDateControl" />
+            <mat-datepicker-toggle matPrefix [for]="toPicker"></mat-datepicker-toggle>
+            <mat-datepicker #toPicker></mat-datepicker>
+          </mat-form-field>
+          <mat-error *ngIf="toDateControl.touched && toDateControl.hasError('required')">
+            To Date is required.
+          </mat-error>
+        </div>
+      </div>
+      <div class="filter-box__actions">
+        <button mat-flat-button color="primary" (click)="onGo()">Go</button>
+      </div>
+    </div>
+
+    <!-- ============== Table ============== -->
+    <div class="ufr-table-wrap">
+      <table mat-table [dataSource]="dataSource" matSort class="ufr-table">
+
+        <!-- ----- Leaf / single columns ----- -->
+        <ng-container matColumnDef="srNo">
+          <th mat-header-cell *matHeaderCellDef [attr.rowspan]="3" mat-sort-header class="col-center hdr-tier1">Sr No
+          </th>
+          <td mat-cell *matCellDef="let row" class="col-center">{{ row.srNo }}.</td>
+        </ng-container>
+
+        <ng-container matColumnDef="railway">
+          <th mat-header-cell *matHeaderCellDef [attr.rowspan]="3" mat-sort-header class="hdr-tier1">Railway</th>
+          <td mat-cell *matCellDef="let row">{{ row.railway }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="totalCount">
+          <th mat-header-cell *matHeaderCellDef [attr.rowspan]="3" mat-sort-header class="col-num hdr-tier1">Total Count
+          </th>
+          <td mat-cell *matCellDef="let row" class="col-num">{{ row.totalCount }}</td>
+        </ng-container>
+
+        <!-- ----- Tier 1: "Rating" group header (spans all 6 rating sub-columns) ----- -->
+        <ng-container matColumnDef="groupRating">
+          <th mat-header-cell *matHeaderCellDef [attr.colspan]="6" class="col-center hdr-tier1">Rating</th>
+        </ng-container>
+
+        <!-- ----- Tier 2: Good / Average / Poor (each spans its Count + % pair) ----- -->
+        <ng-container matColumnDef="goodLabel">
+          <th mat-header-cell *matHeaderCellDef [attr.colspan]="2" class="col-center hdr-tier2 hdr-good">Good</th>
+        </ng-container>
+        <ng-container matColumnDef="averageLabel">
+          <th mat-header-cell *matHeaderCellDef [attr.colspan]="2" class="col-center hdr-tier2 hdr-average">Average</th>
+        </ng-container>
+        <ng-container matColumnDef="poorLabel">
+          <th mat-header-cell *matHeaderCellDef [attr.colspan]="2" class="col-center hdr-tier2 hdr-poor">Poor</th>
+        </ng-container>
+
+        <!-- ----- Tier 3: Count / % under each rating ----- -->
+        <ng-container matColumnDef="goodCount">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header class="col-num hdr-tier3">Count</th>
+          <td mat-cell *matCellDef="let row" class="col-num cell-count">{{ row.goodCount }}</td>
+        </ng-container>
+        <ng-container matColumnDef="goodPercent">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header class="col-num hdr-tier3">%</th>
+          <td mat-cell *matCellDef="let row" class="col-num">{{ row.goodPercent }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="averageCount">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header class="col-num hdr-tier3">Count</th>
+          <td mat-cell *matCellDef="let row" class="col-num cell-count">{{ row.averageCount }}</td>
+        </ng-container>
+        <ng-container matColumnDef="averagePercent">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header class="col-num hdr-tier3">%</th>
+          <td mat-cell *matCellDef="let row" class="col-num">{{ row.averagePercent }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="poorCount">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header class="col-num hdr-tier3">Count</th>
+          <td mat-cell *matCellDef="let row" class="col-num cell-count">{{ row.poorCount }}</td>
+        </ng-container>
+        <ng-container matColumnDef="poorPercent">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header class="col-num hdr-tier3">%</th>
+          <td mat-cell *matCellDef="let row" class="col-num">{{ row.poorPercent }}</td>
+        </ng-container>
+
+        <!-- Header rows (3 tiers) + body row -->
+        <tr mat-header-row *matHeaderRowDef="groupHeaderColumns"></tr>
+        <tr mat-header-row *matHeaderRowDef="subHeaderColumns"></tr>
+        <tr mat-header-row *matHeaderRowDef="countPercentColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+        <!-- Empty state -->
+        <tr class="mat-row ufr-table__empty-row" *matNoDataRow>
+          <td class="mat-cell" [attr.colspan]="displayedColumns.length">
+            <div class="ufr-table__empty">
+              <mat-icon>inbox</mat-icon>
+              <span>No data available in table</span>
+            </div>
+          </td>
+        </tr>
+      </table>
+
+      <div class="ufr-table__loading" *ngIf="loading">
+        <mat-spinner diameter="32"></mat-spinner>
+      </div>
+    </div>
+
+    <!-- Paginator (Material) — server-side -->
+    <mat-paginator [length]="totalElements" [pageIndex]="pageIndex" [pageSize]="pageSize"
+      [pageSizeOptions]="[10, 25, 50, 100]" [hidePageSize]="true" showFirstLastButtons (page)="onPageChange($event)"
+      aria-label="Select page of user feedback report">
+    </mat-paginator>
+
+  </div>
+</div>

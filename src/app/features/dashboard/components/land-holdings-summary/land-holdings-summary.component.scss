@@ -1,0 +1,342 @@
+// ============================================================
+// Land Holdings Status — mat-table styles (grouped headers)
+// ============================================================
+
+:host {
+  --lhs-primary: #2952a3;
+  --lhs-primary-dark: #1f3d7a;
+  --lhs-header-bg: #8a8d1f;     // olive/yellow-green header band, matches reference
+  --lhs-header-text: #ffffff;
+  --lhs-border: #e3e7ee;
+  --lhs-text: #1f2430;
+  --lhs-text-muted: #6b7280;
+  --lhs-bg-subtle: #f6f8fb;
+  --lhs-radius: 10px;
+  --lhs-empty: #d6336c;
+  --lhs-flag: #2e9e5b;
+
+  display: block;
+  font-family: Roboto, 'Helvetica Neue', Arial, sans-serif;
+  color: var(--lhs-text);
+}
+
+.lhs-card {
+  background: #fff;
+  border: 1px solid var(--lc-border);
+  border-radius: var(--lc-radius);
+  overflow: hidden;
+}
+
+// ---------- Title bar ----------
+.lhs-card__title-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--lhs-border);
+
+  mat-icon {
+    color: var(--lhs-text-muted);
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+  }
+}
+
+.lhs-card__panel {
+  padding: 18px 20px 16px;
+}
+
+// ---------- Filter box ----------
+.filter-box {
+  border: 1px solid var(--lhs-border);
+  border-radius: var(--lhs-radius);
+  padding: 18px 20px;
+  margin-bottom: 18px;
+}
+
+.filter-box__title {
+  margin: 0 0 16px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.filter-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+@media (max-width: 900px) {
+  .filter-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .filter-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.filter-field {
+  display: flex;
+  flex-direction: column;
+}
+
+.filter-field__label {
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--lhs-text);
+
+  .req {
+    color: #d6336c;
+  }
+}
+
+.chip-field,
+.select-field {
+  width: 100%;
+
+  ::ng-deep .mat-mdc-form-field-infix {
+    min-height: 0;
+  }
+}
+
+::ng-deep .mat-mdc-chip-grid mat-chip-row {
+  background: #eef1fb;
+}
+
+.filter-box__actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 10px;
+}
+
+// ---------- Units note ----------
+.lhs-units-note {
+  font-size: 13px;
+  color: var(--lhs-text-muted);
+  font-style: italic;
+  margin: 0 0 14px;
+}
+
+// ---------- Toolbar ----------
+.lhs-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.lhs-toolbar__left {
+  flex: 1;
+  min-width: 220px;
+}
+
+.lhs-toolbar__right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.lhs-search {
+  width: 280px;
+
+  ::ng-deep .mat-mdc-text-field-wrapper {
+    height: 42px;
+  }
+
+  ::ng-deep .mat-mdc-form-field-infix {
+    min-height: 0;
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+
+  mat-icon[matPrefix] {
+    color: var(--lhs-text-muted);
+    margin-right: 6px;
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+  }
+}
+
+.lhs-show-label {
+  font-size: 13px;
+  color: var(--lhs-text-muted);
+}
+
+.lhs-show-select {
+  width: 70px;
+
+  ::ng-deep .mat-mdc-text-field-wrapper {
+    height: 38px;
+  }
+
+  ::ng-deep .mat-mdc-form-field-infix {
+    min-height: 0;
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+}
+
+.export-btn {
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 30px;
+  padding: 0 12px;
+  border-radius: 16px;
+
+  &--pdf { color: #2e9e5b; border-color: #2e9e5b; }
+  &--excel { color: #2c7be5; border-color: #2c7be5; }
+  &--csv { color: var(--lhs-text); border-color: var(--lhs-border); }
+  &--copy { color: var(--lhs-primary); border-color: var(--lhs-primary); }
+  &--print { color: #d6336c; border-color: #d6336c; }
+}
+
+// ---------- Table ----------
+.lhs-table-wrap {
+  position: relative;
+  overflow-x: auto;
+  border: 1px solid var(--lhs-border);
+  border-radius: var(--lhs-radius);
+}
+
+.lhs-table {
+  width: 100%;
+  border-collapse: collapse;
+
+  th.mat-mdc-header-cell {
+    background: #1f2f5c;;
+    color: var(--lhs-header-text);
+    font-size: 1.05rem;;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    padding: 8px 10px;
+    vertical-align: middle;
+  }
+
+  th.group-header {
+    font-size: 13.5px;
+  }
+
+  td.mat-mdc-cell {
+    font-size: 13.5px;
+    color: var(--lhs-text);
+    padding: 10px;
+    border-bottom: 1px solid var(--lhs-border);
+    white-space: nowrap;
+  }
+
+  .col-center {
+    text-align: center;
+  }
+
+  .col-num {
+    text-align: center;
+  }
+
+  .row-flag-icon {
+    font-size: 14px;
+    width: 14px;
+    height: 14px;
+    color: var(--lhs-flag);
+    vertical-align: middle;
+    margin-right: 4px;
+  }
+
+  .info-header-icon {
+    font-size: 14px;
+    width: 14px;
+    height: 14px;
+    vertical-align: middle;
+    margin-left: 4px;
+    opacity: 0.85;
+    cursor: help;
+  }
+
+  tr.mat-mdc-row:hover {
+    background: var(--lhs-bg-subtle);
+  }
+}
+
+.lhs-table__empty-row {
+  height: 160px;
+
+  td {
+    text-align: center;
+    border-bottom: none;
+  }
+}
+
+.lhs-table__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--lhs-empty);
+  font-size: 16px;
+  font-weight: 500;
+
+  mat-icon {
+    font-size: 28px;
+    width: 28px;
+    height: 28px;
+    opacity: 0.6;
+  }
+}
+
+.lhs-table__loading {
+  display: flex;
+  justify-content: center;
+  padding: 24px 0;
+}
+
+// ---------- Paginator ----------
+mat-paginator {
+  margin-top: 8px;
+  background: transparent;
+}
+//-----------------------------------
+.req {
+  color: #f44336;
+}
+
+.radio-field {
+  border: 1px solid rgba(0,0,0,.23);
+  border-radius: 4px;
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  transition: border-color .2s;
+}
+
+.radio-field:hover {
+  border-color: rgba(0,0,0,.87);
+}
+
+.radio-field:focus-within {
+  border: 2px solid #673ab7; /* Material Purple */
+  padding: 0 15px; /* border 2px compensate */
+}
+
+.radio-group {
+  display: flex;
+  gap: 48px;
+}
+
+.mat-mdc-radio-button {
+  margin: 0;
+}

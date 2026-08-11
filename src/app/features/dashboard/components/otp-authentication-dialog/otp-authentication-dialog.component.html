@@ -1,0 +1,81 @@
+<div class="otp-dialog">
+
+  <!-- Blue header -->
+  <div class="otp-dialog__header">
+    <div class="otp-dialog__header-left">
+      <mat-icon>lock</mat-icon>
+      <span>OTP Authentication</span>
+    </div>
+  </div>
+
+  <div class="otp-dialog__body">
+
+    <!-- Info 1 -->
+    <div class="otp-info-row">
+      <mat-icon class="otp-info-row__icon--info">info</mat-icon>
+      <p>
+        An OTP has been sent to your mobile number:
+        <strong>{{ data.maskedMobile }}</strong> and Email ID:
+        <strong>{{ data.maskedEmail }}</strong>.
+        Please enter it below to continue.
+      </p>
+    </div>
+
+    <!-- Info 2 -->
+    <div class="otp-info-row">
+      <mat-icon class="otp-info-row__icon--phone">phone_iphone</mat-icon>
+      <p>
+        If your mobile number is not updated, please contact the
+        <strong>Land Cell</strong> of your division. Land Security Administrators
+        are authorized to update your mobile number in LAMS.
+      </p>
+    </div>
+
+    <!-- OTP label -->
+    <div class="otp-field-label">
+      <mat-icon>vpn_key</mat-icon>
+      <strong>One-Time Password (OTP)</strong>
+    </div>
+
+    <!-- OTP input -->
+    <mat-form-field appearance="outline" class="otp-input-field">
+      <input
+        matInput
+        [formControl]="otpControl"
+        placeholder="Enter OTP"
+        autocomplete="one-time-code"
+        maxlength="6" />
+      <mat-error *ngIf="otpControl.hasError('required')">OTP is required</mat-error>
+      <mat-error *ngIf="otpControl.hasError('invalid')">Invalid OTP. Please try again.</mat-error>
+    </mat-form-field>
+
+    <!-- Verify + Re-send -->
+    <div class="otp-actions">
+      <button mat-flat-button class="otp-btn otp-btn--verify" [disabled]="verifying" (click)="onVerify()">
+        <mat-icon *ngIf="!verifying">check</mat-icon>
+        <mat-spinner *ngIf="verifying" diameter="16" class="otp-btn__spinner"></mat-spinner>
+        {{ verifying ? 'Verifying…' : 'Verify' }}
+      </button>
+
+      <button
+        mat-flat-button
+        class="otp-btn otp-btn--resend"
+        [disabled]="resendCooldown > 0 || resending"
+        (click)="onResend()">
+        <mat-icon *ngIf="!resending">refresh</mat-icon>
+        <mat-spinner *ngIf="resending" diameter="16" class="otp-btn__spinner"></mat-spinner>
+        <span *ngIf="!resending && resendCooldown > 0">Re-send OTP ({{ resendCooldown }}s)</span>
+        <span *ngIf="!resending && resendCooldown === 0">Re-send OTP</span>
+      </button>
+    </div>
+
+    <!-- Log Off -->
+    <div class="otp-logoff-row">
+      <button mat-flat-button class="otp-btn otp-btn--logoff" (click)="onLogOff()">
+        <mat-icon>exit_to_app</mat-icon>
+        Log Off
+      </button>
+    </div>
+
+  </div>
+</div>

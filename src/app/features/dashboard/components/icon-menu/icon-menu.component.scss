@@ -1,0 +1,99 @@
+.icon-menu {
+  position: relative;
+}
+
+.icon-menu__trigger {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.12);
+  color: #f3f1fb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.icon-menu__trigger ::ng-deep svg {
+  width: 19px;
+  height: 19px;
+}
+
+.icon-menu__trigger:hover,
+.icon-menu__trigger--open {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.icon-menu__badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--color-signal-red);
+  color: #fff;
+  font-size: 0.66rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--color-indigo-night);
+}
+
+.icon-menu__panel {
+  position: absolute;
+  top: calc(100% + 14px);
+  right: 0;
+  min-width: 240px;
+  background: #fff;
+  border: 1px solid var(--color-mist);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  padding: 10px;
+  z-index: 40;
+}
+
+.icon-menu__title {
+  margin: 2px 8px 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #9aa2b1;
+}
+
+.icon-menu__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  border: none;
+  background: transparent;
+  padding: 9px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 0.86rem;
+  color: var(--color-ink);
+  cursor: pointer;
+}
+
+.icon-menu__item:hover {
+  background: #f1f2f6;
+}
+
+.icon-menu__meta {
+  font-size: 0.74rem;
+  color: #9aa2b1;
+  flex-shrink: 0;
+}
+
+.icon-menu__empty {
+  margin: 4px 8px 6px;
+  font-size: 0.82rem;
+  color: #9aa2b1;
+}
