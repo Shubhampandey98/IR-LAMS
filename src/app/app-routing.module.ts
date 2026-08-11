@@ -18,7 +18,7 @@ import { MsgcenterStaticsMessageComponent } from './features/dashboard/component
 const routes: Routes = [
    // Default Route
   {
-    path: '',
+    path: 's',
     redirectTo: 'login',
     pathMatch: 'full'
   },
